@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarStore Auto Vendas | O Seu Portal de Veículos</title>
+  
+  <!-- Google Fonts & Font Awesome Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- CSS Principal -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar Fixa -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand-logo">
+        <i class="fa-solid fa-car-side"></i>
+        <span>CarStore</span>
+      </a>
+      <nav class="nav-menu">
+        <a href="#hero">Início</a>
+        <a href="#estoque">Estoque</a>
+        <a href="#cadastro">Cadastrar Veículo</a>
+      </nav>
+      <a href="#cadastro" class="btn btn-primary btn-sm"><i class="fa-solid fa-plus"></i> Novo Carro</a>
+    </div>
+  </header>
+
+  <!-- Hero Section com Efeito Parallax -->
+  <section class="hero" id="hero">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content">
+      <span class="badge">A melhor concessionária da região</span>
+      <h1>CarStore Auto Vendas</h1>
+      <p>Encontre o carro ideal para você com segurança, qualidade e tecnologia de ponta.</p>
+      <div class="hero-actions">
+        <a href="#cadastro" class="btn btn-primary btn-lg"><i class="fa-solid fa-plus"></i> Cadastrar Veículo</a>
+        <a href="#estoque" class="btn btn-outline btn-lg"><i class="fa-solid fa-car"></i> Ver Estoque</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dashboard de Estatísticas Rápidas -->
+  <section class="stats-section">
+    <div class="container stats-grid">
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-car"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-total">0</h3>
+          <p>Veículos no Estoque</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-coins"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-avg-price">R$ 0,00</h3>
+          <p>Preço Médio</p>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon"><i class="fa-solid fa-sparkles"></i></div>
+        <div class="stat-info">
+          <h3 id="stat-newest">Nenhum</h3>
+          <p>Último Adicionado</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main class="container main-content">
+    
+    <!-- Seção de Cadastro de Veículos -->
+    <section class="form-section" id="cadastro">
+      <div class="card card-form">
+        <div class="card-header">
+          <h2><i class="fa-solid fa-car-burst"></i> Cadastrar Novo Veículo</h2>
+          <p>Preencha as informações abaixo para adicionar um automóvel ao catálogo.</p>
+        </div>
+        
+        <form id="vehicle-form" novalidate>
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="marca">Marca *</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-copyright"></i>
+                <input type="text" id="marca" placeholder="Ex: BMW, Toyota, Ford" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="modelo">Modelo *</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-car"></i>
+                <input type="text" id="modelo" placeholder="Ex: Corolla, Mustang, X5" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="ano">Ano *</label>
+              <div class="input-wrapper">
+                <i class="fa-regular fa-calendar"></i>
+                <input type="number" id="ano" min="1900" max="2027" placeholder="Ex: 2023" required>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="preco">Preço (R$) *</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-dollar-sign"></i>
+                <input type="number" id="preco" step="0.01" min="0" placeholder="Ex: 85000" required>
+              </div>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="imagem">URL da Imagem *</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-link"></i>
+                <input type="url" id="imagem" placeholder="https://exemplo.com/foto-do-carro.jpg" required>
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" id="btn-submit" class="btn btn-primary btn-block">
+            <span class="btn-text"><i class="fa-solid fa-floppy-disk"></i> Salvar Veículo</span>
+            <span class="btn-loader hidden"><i class="fa-solid fa-spinner fa-spin"></i> Salvando...</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Seção de Estoque e Filtros -->
+    <section class="stock-section" id="estoque">
+      <div class="section-title">
+        <h2>Nosso Estoque</h2>
+        <p>Explore nossos carros disponíveis em tempo real</p>
+      </div>
+
+      <!-- Barra de Filtros e Busca -->
+      <div class="filter-bar">
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="search-input" placeholder="Buscar por marca ou modelo...">
+        </div>
+
+        <div class="sort-box">
+          <i class="fa-solid fa-arrow-down-wide-short"></i>
+          <select id="sort-select">
+            <option value="recentes">Mais recentes</option>
+            <option value="antigos">Mais antigos</option>
+            <option value="preco-asc">Menor preço</option>
+            <option value="preco-desc">Maior preço</option>
+            <option value="ano-desc">Ano mais novo</option>
+            <option value="ano-asc">Ano mais antigo</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Container do Grid de Veículos -->
+      <div id="cars-grid" class="cars-grid">
+        <!-- Os cards de carros e Skeletons serão renderizados via JavaScript -->
+      </div>
+
+      <!-- Mensagem quando nenhum veículo é encontrado -->
+      <div id="empty-state" class="empty-state hidden">
+        <i class="fa-solid fa-car-tunnel"></i>
+        <h3>Nenhum veículo encontrado</h3>
+        <p>Não encontramos nenhum registro correspondente à sua busca ou cadastro.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Profissional -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <a href="#" class="brand-logo footer-logo">
+          <i class="fa-solid fa-car-side"></i>
+          <span>CarStore</span>
+        </a>
+        <p>Sua plataforma premium para compra e venda de veículos com confiabilidade e tecnologia.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Navegação</h4>
+        <a href="#hero">Início</a>
+        <a href="#estoque">Estoque</a>
+        <a href="#cadastro">Cadastrar</a>
+      </div>
+      <div class="footer-social">
+        <h4>Redes Sociais</h4>
+        <div class="social-icons">
+          <a href="#"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#"><i class="fa-brands fa-facebook"></i></a>
+          <a href="#"><i class="fa-brands fa-whatsapp"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 CarStore Auto Vendas. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Modal de Detalhes do Veículo -->
+  <div id="vehicle-modal" class="modal-backdrop hidden">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">&times;</button>
+      <div class="modal-body" id="modal-body">
+        <!-- Conteúdo do modal dinâmico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Voltar ao Topo -->
+  <button id="btn-back-to-top" class="btn-back-top hidden" title="Voltar ao topo">
+    <i class="fa-solid fa-arrow-up"></i>
+  </button>
+
+  <!-- Container de Toasts -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Scripts ES6 Modules -->
+  <script type="module" src="firebase.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
